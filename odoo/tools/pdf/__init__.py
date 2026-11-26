@@ -50,8 +50,8 @@ else:
     raise ImportError("pypdf implementation not found") from error
 del error
 
-PdfReaderBase, PdfWriter, filters, generic, errors, create_string_object =\
-    pypdf.PdfReader, pypdf.PdfWriter, pypdf.filters, pypdf.generic, pypdf.errors, pypdf.create_string_object
+PageObject, PdfReaderBase, PdfWriter, filters, generic, errors, create_string_object =\
+    pypdf.PageObject, pypdf.PdfReader, pypdf.PdfWriter, pypdf.filters, pypdf.generic, pypdf.errors, pypdf.create_string_object
 # because they got re-exported
 ArrayObject, BooleanObject, ByteStringObject, DecodedStreamObject, DictionaryObject, IndirectObject, NameObject, NumberObject =\
     generic.ArrayObject, generic.BooleanObject, generic.ByteStringObject, generic.DecodedStreamObject, generic.DictionaryObject, generic.IndirectObject, generic.NameObject, generic.NumberObject
@@ -182,14 +182,11 @@ def fill_form_fields_pdf(writer, form_fields):
 
     if pypdf_version >= parse_version('3.13.0'):
         catalog = writer._root_object
-        if "/Fields" not in catalog.get('/AcroForm'):
-            catalog.update({
-                NameObject("/AcroForm"): writer._add_object(
-                    DictionaryObject({
-                        NameObject("/Fields"): ArrayObject()
-                    })
-                )
-            })
+        acroform = catalog.get("/AcroForm").get_object()
+        if "/Fields" not in acroform:
+            acroform[NameObject("/Fields")] = ArrayObject()
+        if "/DR" not in acroform:
+            acroform[NameObject("/DR")] = DictionaryObject()
 
     nbr_pages = len(writer.pages) if pypdf_version >= parse_version('1.28.0') else writer.getNumPages()
 
@@ -360,6 +357,11 @@ def reshape_text(text):
     if first_letter_is_rtl and no_letter_is_ltr:
         text = reshape(text)
         text = text[::-1]
+        # Numbers are written left-to-right even inside right-to-left text,
+        # so restore the original order of their digits after the flip.
+        text = re.sub(r'\d+(?:[.,:/\u00A0\u060C\u066B\u066C\u202F]\d+)*', lambda match: match[0][::-1], text)
+        # Brackets are mirrored in right-to-left text.
+        text = text.translate(str.maketrans('()[]{}<>«»', ')(][}{><»«'))
 
     return text
 
@@ -601,7 +603,7 @@ class OdooPdfFileWriter(PdfFileWriter):
             # First browse through all the pages of the pdf file, to get a reference to all the fonts used in the PDF.
             for page in pages:
                 for font in page.getObject()['/Resources']['/Font'].values():
-                    for descendant in font.getObject()['/DescendantFonts']:
+                    for descendant in font.getObject().get('/DescendantFonts', []):
                         fonts[descendant.idnum] = descendant.getObject()
 
             # Then for each font, rewrite the width array with the information taken directly from the font file.
@@ -624,8 +626,45 @@ class OdooPdfFileWriter(PdfFileWriter):
                 font[NameObject('/W')] = ArrayObject([NumberObject(1), ArrayObject(glyph_widths)])
                 stream.close()
 
-        outlines = self._root_object['/Outlines'].getObject()
-        outlines[NameObject('/Count')] = NumberObject(1)
+        # Every annotation dictionary, except those whose subtype is Popup,
+        # must contain the /F key (annotation flags), as required by PDF/A (clause 6.3.2).
+        # - Print flag must be 1.
+        # - Hidden, Invisible, ToggleNoView and NoView flags must be 0.
+        # - For text annotations, NoZoom and NoRotate are recommended to be 1.
+        PDFA_ANNOT_FLAG_INVISIBLE = 1 << 0
+        PDFA_ANNOT_FLAG_HIDDEN = 1 << 1
+        PDFA_ANNOT_FLAG_PRINT = 1 << 2
+        PDFA_ANNOT_FLAG_NOZOOM = 1 << 3
+        PDFA_ANNOT_FLAG_NOROTATE = 1 << 4
+        PDFA_ANNOT_FLAG_NOVIEW = 1 << 5
+        PDFA_ANNOT_FLAG_TOGGLENOVIEW = 1 << 8
+
+        for page in pages:
+            page_obj = page.getObject()
+            annots = page_obj.get('/Annots', [])
+            if isinstance(annots, IndirectObject):
+                annots = annots.getObject()
+            for annot_ref in annots:
+                annot = annot_ref.getObject()
+                if annot.get('/Subtype') == '/Popup':
+                    continue
+
+                flags = annot.get('/F', 0)
+                flags |= PDFA_ANNOT_FLAG_PRINT
+                flags &= ~(
+                    PDFA_ANNOT_FLAG_HIDDEN
+                    | PDFA_ANNOT_FLAG_INVISIBLE
+                    | PDFA_ANNOT_FLAG_TOGGLENOVIEW
+                    | PDFA_ANNOT_FLAG_NOVIEW
+                )
+                if annot.get('/Subtype') == '/Text':
+                    flags |= PDFA_ANNOT_FLAG_NOZOOM | PDFA_ANNOT_FLAG_NOROTATE
+
+                annot[NameObject('/F')] = NumberObject(flags)
+
+        if '/Outlines' in self._root_object:
+            outlines = self._root_object['/Outlines'].getObject()
+            outlines[NameObject('/Count')] = NumberObject(1)
 
         # [6.7.2.2-1] include a MarkInfo dictionary containing "Marked" with true value
         mark_info = DictionaryObject({NameObject("/Marked"): BooleanObject(True)})

@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
-from unittest import skip
-
 import odoo
 
 from odoo import fields, tools
@@ -36,6 +34,7 @@ class TestPoSOtherCurrencyConfig(TestPoSCommon):
         self.config.pricelist_id.write({'item_ids': [(6, 0, (self.config.pricelist_id.item_ids | pricelist_item).ids)]})
 
         self.expense_account = self.categ_anglo.property_account_expense_categ_id
+        self.valuation_account = self.categ_anglo.property_stock_valuation_account_id
 
     def test_01_check_product_cost(self):
         # Product price should be half of the original price because currency rate is 0.5.
@@ -223,7 +222,6 @@ class TestPoSOtherCurrencyConfig(TestPoSCommon):
             },
         })
 
-    @skip('Temporary to fast merge new valuation')
     def test_04_anglo_saxon_products(self):
         """
         ======
@@ -276,7 +274,7 @@ class TestPoSOtherCurrencyConfig(TestPoSCommon):
                         {'account_id': self.sales_account.id, 'partner_id': False, 'debit': 0, 'credit': 7153.90, 'reconciled': False, 'amount_currency': -3576.95},
                         {'account_id': self.expense_account.id, 'partner_id': False, 'debit': 2375.99, 'credit': 0, 'reconciled': False, 'amount_currency': 2375.99},
                         {'account_id': self.cash_pm2.receivable_account_id.id, 'partner_id': False, 'debit': 7153.90, 'credit': 0, 'reconciled': True, 'amount_currency': 3576.95},
-                        {'account_id': self.output_account.id, 'partner_id': False, 'debit': 0, 'credit': 2375.99, 'reconciled': True, 'amount_currency': -2375.99},
+                        {'account_id': self.valuation_account.id, 'partner_id': False, 'debit': 0, 'credit': 2375.99, 'reconciled': False, 'amount_currency': -2375.99},
                     ],
                 },
                 'cash_statement': [
@@ -430,3 +428,77 @@ class TestPoSOtherCurrencyConfig(TestPoSCommon):
 
         self.assertAlmostEqual(data['standard_price'], 100.0)
         self.assertAlmostEqual(data['lst_price'], 50.0)
+
+    def test_combo_prices_converted_to_pos_currency(self):
+        # A combo's `base_price` and its items' `extra_price` are stored in the
+        # company currency. When loaded in a PoS running another currency they
+        # must be converted, just like standalone product prices (rate 0.5).
+        combo = self.env['product.combo'].create({
+            'name': 'Combo choice',
+            'company_id': self.company.id,
+            'combo_item_ids': [
+                (0, 0, {'product_id': self.product1.product_variant_id.id, 'extra_price': 20.0}),
+                (0, 0, {'product_id': self.product3.product_variant_id.id, 'extra_price': 0.0}),
+            ],
+        })
+        # base_price is the min lst_price among the items, in company currency (product1 = 10.0).
+        self.assertAlmostEqual(combo.base_price, 10.0)
+
+        combo_read = self.env['product.combo']._load_pos_data_read(combo, self.config)[0]
+        self.assertAlmostEqual(combo_read['base_price'], 5.0)
+
+        combo_item_read = self.env['product.combo.item']._load_pos_data_read(combo.combo_item_ids, self.config)
+        extra_prices = {rec['product_id']: rec['extra_price'] for rec in combo_item_read}
+        self.assertAlmostEqual(extra_prices[self.product1.product_variant_id.id], 10.0)
+        self.assertAlmostEqual(extra_prices[self.product3.product_variant_id.id], 0.0)
+
+    def test_cash_rounding_difference_sign_in_company_currency(self):
+        """ Each order's rounding difference is converted on its own, so their
+        sum in company currency can end up with the opposite sign of the sum in
+        the PoS currency. The closing rounding line must keep consistent signs.
+        """
+        self.other_currency.rate_ids.unlink()
+        self.env['res.currency.rate'].create({
+            'rate': 300,
+            'currency_id': self.other_currency.id,
+            'name': fields.Date.subtract(fields.Date.today(), days=1),
+        })
+        rounding_method = self.env['account.cash.rounding'].create({
+            'name': 'Round to 5',
+            'rounding': 5,
+            'rounding_method': 'HALF-UP',
+            'strategy': 'add_invoice_line',
+            'profit_account_id': self.company.default_cash_difference_income_account_id.id,
+            'loss_account_id': self.company.default_cash_difference_expense_account_id.id,
+        })
+        self.config.write({
+            'cash_rounding': True,
+            'rounding_method': rounding_method.id,
+            'only_round_cash_method': False,
+        })
+        product_999 = self.create_product('Product 999', self.categ_basic, 1.0)
+        product_1002 = self.create_product('Product 1002', self.categ_basic, 1.0)
+        self.env['product.pricelist.item'].create([{
+            'pricelist_id': self.config.pricelist_id.id,
+            'product_tmpl_id': product.product_tmpl_id.id,
+            'fixed_price': price,
+        } for product, price in [(product_999, 999), (product_1002, 1002)]])
+
+        session = self.open_new_session()
+        # Rounding differences: 3 x +1 (0.0033 -> 0.00) and 1 x -2 (-0.0067 -> -0.01),
+        # i.e. +1 in the PoS currency but -0.01 in the company currency.
+        orders = [self.create_ui_order_data([(product_999, 1)], payments=[(self.cash_pm2, 1000)]) for _ in range(3)]
+        orders.append(self.create_ui_order_data([(product_1002, 1)], payments=[(self.cash_pm2, 1000)]))
+        self.env['pos.order'].sync_from_ui(orders)
+        session.post_closing_cash_details(4000)
+        # The sales (-13.33) and cash (+13.32) lines leave 0.01 to balance, as in
+        # the Force Close Session wizard.
+        session.action_pos_session_closing_control(session._get_balancing_account(), -0.01)
+
+        self.assertEqual(session.state, 'closed')
+        rounding_line = session.move_id.line_ids.filtered(lambda line: line.name == 'Rounding line')
+        self.assertRecordValues(rounding_line, [{
+            'account_id': rounding_method.profit_account_id.id,
+            'amount_currency': -1.0,
+            'balance': 0.0,
+        }])

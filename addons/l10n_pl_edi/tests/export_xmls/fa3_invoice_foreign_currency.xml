@@ -12,7 +12,7 @@
     </DaneIdentyfikacyjne>
     <Adres>
       <KodKraju>PL</KodKraju>
-      <AdresL1>Test Street 1 00-001 Warsaw Poland</AdresL1>
+      <AdresL1>Test Street 1 00-001 Warsaw</AdresL1>
     </Adres>
   </Podmiot1>
   <Podmiot2>
@@ -22,7 +22,7 @@
     </DaneIdentyfikacyjne>
     <Adres>
       <KodKraju>PL</KodKraju>
-      <AdresL1>Partner St. 5 30-001 Krakow Poland</AdresL1>
+      <AdresL1>Partner St. 5 30-001 Krakow</AdresL1>
     </Adres>
     <JST>2</JST>
     <GV>2</GV>
@@ -36,7 +36,6 @@
     <P_14_1>2.30</P_14_1>
     <P_14_1W>1.15</P_14_1W>
     <P_15>12.30</P_15>
-    <KursWalutyZ>0.50000</KursWalutyZ>
     <Adnotacje>
       <P_16>2</P_16>
       <P_17>2</P_17>

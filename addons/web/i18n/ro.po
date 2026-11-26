@@ -9,29 +9,29 @@
 # Martin Trigaux, 2022
 # Foldi Robert <foldirobert@nexterp.ro>, 2022
 # Claudia Baisan, 2023
-# Dorin Hongu <dhongu@gmail.com>, 2023, 2025.
-# "Tiffany Chang (tic)" <tic@odoo.com>, 2025.
-# Cozmin Cândea <cozmin@terrabit.ro>, 2025.
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
-# Adrian Cocos <adrian.cocos@capps.ai>, 2025.
-# Alin Ilie <alin.ilie@logit-solutions.com>, 2025.
+# Dorin Hongu <dhongu@gmail.com>, 2023, 2025, 2026.
+# "Tiffany Chang (tic)" <tic@odoo.com>, 2025, 2026.
+# Cozmin Cândea <cozmin@terrabit.ro>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Adrian Cocos <adrian.cocos@capps.ai>, 2025, 2026.
+# Alin Ilie <alin.ilie@logit-solutions.com>, 2025, 2026.
 # Odoo Translation Bot <c3p@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-19 17:36+0000\n"
-"PO-Revision-Date: 2026-04-13 20:49+0000\n"
-"Last-Translator: Odoo Translation Bot <c3p@odoo.com>\n"
-"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-19/web/ro/"
-">\n"
+"POT-Creation-Date: 2026-10-24 17:38+0000\n"
+"PO-Revision-Date: 2026-11-19 19:35+0000\n"
+"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
+"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-19/web/ro/>"
+"\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web
 #. odoo-javascript
@@ -1780,6 +1780,7 @@ msgstr "Convertește în webp"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copied"
@@ -1790,6 +1791,12 @@ msgstr "Copiat"
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copy"
 msgstr "Copie"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
+msgid "Copy Arch"
+msgstr "Copiază arhitectura"
 
 #. module: web
 #. odoo-javascript
@@ -2294,7 +2301,7 @@ msgstr "Dezactivați doar citire"
 #. odoo-javascript
 #: code:addons/web/static/src/search/search_bar_menu/search_bar_menu.xml:0
 msgid "Disabled due to invalid configuration"
-msgstr ""
+msgstr "Dezactivat din cauza unei configurații nevalide"
 
 #. module: web
 #. odoo-javascript
@@ -3224,7 +3231,7 @@ msgstr "Ascunde zerourile finale"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/password/password_field.js:0
 msgid "Hide value"
-msgstr ""
+msgstr "Ascunde valoarea"
 
 #. module: web
 #. odoo-javascript
@@ -4280,7 +4287,7 @@ msgstr "Subiect întâlnire"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.config_speedscope_index
 msgid "Memory (heuristic)"
-msgstr ""
+msgstr "Memorie (euristic)"
 
 #. module: web
 #. odoo-javascript
@@ -4330,7 +4337,7 @@ msgstr "Precizie minimă"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/float/float_field.js:0
 msgid "Minimum Digits"
-msgstr ""
+msgstr "Număr minim de cifre"
 
 #. module: web
 #. odoo-javascript
@@ -4748,7 +4755,7 @@ msgstr "Nu sunt date de afișat."
 #. odoo-python
 #: code:addons/web/controllers/pivot.py:0
 msgid "No data to export"
-msgstr ""
+msgstr "Nu există date de exportat"
 
 #. module: web
 #. odoo-javascript
@@ -4766,7 +4773,7 @@ msgstr "Nu se poate găsi niciun dispozitiv."
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_picker.xml:0
 msgid "No emojis match your search"
-msgstr ""
+msgstr "Niciun emoji nu corespunde căutării"
 
 #. module: web
 #. odoo-javascript
@@ -5913,7 +5920,7 @@ msgstr "Resetare la culorile logo-ului"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/password/password_field.js:0
 msgid "Reveal value"
-msgstr ""
+msgstr "Arată valoarea"
 
 #. module: web
 #. odoo-javascript
@@ -6074,6 +6081,12 @@ msgstr "Salvează manual"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/views/fields/translation_button.js:0
+msgid "Save this record and its parent to translate"
+msgstr "Salvați această înregistrare și părintele ei pentru a traduce"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/fields/many2one/many2one.xml:0
 msgid "Scan barcode"
 msgstr "Scanare cod de bare"
@@ -6108,6 +6121,12 @@ msgstr "Caută"
 #: code:addons/web/static/src/views/calendar/calendar_filter_section/calendar_filter_section.js:0
 msgid "Search More..."
 msgstr "Caută mai mult..."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/reference/reference_field.js:0
+msgid "Search a record..."
+msgstr "Căutați o înregistrare..."
 
 #. module: web
 #. odoo-javascript
@@ -6414,6 +6433,12 @@ msgstr "Shinkansen"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "Shinto"
 msgstr "Shinto"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Shortcuts"
+msgstr "Comenzi rapide"
 
 #. module: web
 #. odoo-javascript
@@ -6785,17 +6810,6 @@ msgid "Text file"
 msgstr "Fișier Text"
 
 #. module: web
-#: model:ir.model.fields,help:web.field_base_document_layout__vat
-msgid ""
-"The Tax Identification Number. Values here will be validated based on the "
-"country format. You can use '/' to indicate that the partner is not subject "
-"to tax."
-msgstr ""
-"Numărul de identificare fiscală. Valorile aici vor fi validate în funcție de "
-"formatul țării. Puteți folosi „/” pentru a indica că partenerul nu este "
-"plătitor de TVA."
-
-#. module: web
 #. odoo-python
 #: code:addons/web/controllers/action.py:0
 msgid "The action “%s” does not exist"
@@ -6818,6 +6832,16 @@ msgstr "Aplicația nu poate fi instalată cu acest browser"
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 msgid "The app seems to be installed on your device"
 msgstr "Aplicația pare să fie instalată pe dispozitivul dvs."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/search/search_arch_parser.js:0
+msgid ""
+"The autocomplete value for %(field)s has not been found: the record with id %"
+"(id)s doesn't seem to exist"
+msgstr ""
+"Valoarea de completare automată pentru %(field)s nu a fost găsită: "
+"înregistrarea cu id-ul %(id)s pare să nu existe"
 
 #. module: web
 #. odoo-python
@@ -6879,7 +6903,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 msgid "The request sent to the server was too large"
-msgstr ""
+msgstr "Cererea trimisă către server a fost prea mare"
 
 #. module: web
 #. odoo-javascript
@@ -7058,7 +7082,7 @@ msgstr "Data"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/debug/profiling/profiling_item.xml:0
 msgid "Time Limit (seconds)"
-msgstr ""
+msgstr "Limită de timp (secunde)"
 
 #. module: web
 #. odoo-javascript
@@ -7909,6 +7933,11 @@ msgstr "Puteți instala aplicația din meniul browserului"
 #: code:addons/web/models/properties_base_definition.py:0
 msgid "You can not read that field definition."
 msgstr "Nu puteți citi definiția câmpului respectiv."
+
+#. module: web
+#: model:ir.model.fields,help:web.field_base_document_layout__vat
+msgid "You can use '/' to indicate that the customer has no Tax ID."
+msgstr "Puteți folosi „/” pentru a indica faptul că clientul nu are CIF."
 
 #. module: web
 #. odoo-javascript
@@ -26997,6 +27026,15 @@ msgstr ""
 msgid "空"
 msgstr ""
 
+#~ msgid ""
+#~ "The Tax Identification Number. Values here will be validated based on the "
+#~ "country format. You can use '/' to indicate that the partner is not "
+#~ "subject to tax."
+#~ msgstr ""
+#~ "Numărul de identificare fiscală. Valorile aici vor fi validate în funcție "
+#~ "de formatul țării. Puteți folosi „/” pentru a indica că partenerul nu "
+#~ "este plătitor de TVA."
+
 #~ msgid "Memory limit (in bytes)"
 #~ msgstr "Limită de memorie (în octeți)"
 
@@ -27550,9 +27588,6 @@ msgstr ""
 
 #~ msgid "Share with all users"
 #~ msgstr "Împarte cu toți utilizatorii"
-
-#~ msgid "Shortcuts"
-#~ msgstr "Comenzi rapide"
 
 #~ msgid "Size:"
 #~ msgstr "Dimensiune:"

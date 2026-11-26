@@ -6,19 +6,19 @@
 # Hongu Cosmin <cosmin513@gmail.com>, 2022
 # Foldi Robert <foldirobert@nexterp.ro>, 2022
 # Cozmin Candea <office@terrabit.ro>, 2023
-# Dorin Hongu <dhongu@gmail.com>, 2023, 2025.
+# Dorin Hongu <dhongu@gmail.com>, 2023, 2025, 2026.
 # Martin Trigaux, 2023
-# "Tiffany Chang (tic)" <tic@odoo.com>, 2025.
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
-# Ciocoiu Beatrice-Flavia <ciocoiuflavia008@gmail.com>, 2025.
-# Comaniciu Ioana <ioana@dakai.ro>, 2025.
-# Adrian Cocos <adrian.cocos@capps.ai>, 2025.
+# "Tiffany Chang (tic)" <tic@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Ciocoiu Beatrice-Flavia <ciocoiuflavia008@gmail.com>, 2025, 2026.
+# Comaniciu Ioana <ioana@dakai.ro>, 2025, 2026.
+# Adrian Cocos <adrian.cocos@capps.ai>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:37+0000\n"
-"PO-Revision-Date: 2025-12-03 17:13+0000\n"
+"POT-Creation-Date: 2026-10-24 17:37+0000\n"
+"PO-Revision-Date: 2026-11-20 06:05+0000\n"
 "Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-19/project/"
 "ro/>\n"
@@ -28,12 +28,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 5.14.3\n"
-
-#. module: project
-#: model:ir.model.fields.selection,name:project.selection__project_project__privacy_visibility__portal
-msgid " All internal users and invited portal users"
-msgstr " Toți utilizatorii interni și utilizatorii de portal invitați"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project
 #: model:ir.model.fields,field_description:project.field_project_project__rating_count
@@ -529,7 +524,7 @@ msgstr "<i title=\"Sarcină privată\" class=\"fa fa-lock\"/>"
 #. module: project
 #: model_terms:ir.ui.view,arch_db:project.portal_my_task
 msgid "<small class=\"text-end\">Stage:</small>"
-msgstr ""
+msgstr "<small class=\"text-end\">Etapă:</small>"
 
 #. module: project
 #: model_terms:ir.ui.view,arch_db:project.portal_my_task
@@ -883,8 +878,12 @@ msgstr "Administrator"
 
 #. module: project
 #: model:res.groups,comment:project.group_project_manager
-msgid "Administrator can manage the employees' schedule"
-msgstr "Administratorul poate gestiona programul angajaților"
+msgid ""
+"Administrator: Can manage projects and stages, with access to reporting and "
+"configuration."
+msgstr ""
+"Administrator: poate gestiona proiecte și etape, cu acces la rapoarte și "
+"configurare."
 
 #. module: project
 #. odoo-javascript
@@ -955,6 +954,11 @@ msgstr "Sarcini"
 #: model:ir.model.fields.selection,name:project.selection__project_project__privacy_visibility__employees
 msgid "All internal users"
 msgstr "Toți utilizatorii interni"
+
+#. module: project
+#: model:ir.model.fields.selection,name:project.selection__project_project__privacy_visibility__portal
+msgid "All internal users and invited portal users"
+msgstr "Toți utilizatorii interni și utilizatorii portal invitați"
 
 #. module: project
 #: model:ir.model.fields,field_description:project.field_project_task__allocated_hours
@@ -2355,6 +2359,7 @@ msgid "Future"
 msgstr "Viitor"
 
 #. module: project
+#: model_terms:ir.ui.view,arch_db:project.project_update_view_search
 #: model_terms:ir.ui.view,arch_db:project.view_project_project_filter
 #: model_terms:ir.ui.view,arch_db:project.view_task_search_form
 msgid "Future Activities"
@@ -2849,6 +2854,7 @@ msgid "Last Updated on"
 msgstr "Ultima actualizare pe"
 
 #. module: project
+#: model_terms:ir.ui.view,arch_db:project.project_update_view_search
 #: model_terms:ir.ui.view,arch_db:project.view_project_project_filter
 #: model_terms:ir.ui.view,arch_db:project.view_task_search_form
 msgid "Late Activities"
@@ -3088,6 +3094,7 @@ msgid "Months"
 msgstr "Luni"
 
 #. module: project
+#: model_terms:ir.ui.view,arch_db:project.project_update_view_search
 #: model_terms:ir.ui.view,arch_db:project.view_project_project_filter
 #: model_terms:ir.ui.view,arch_db:project.view_task_search_form
 msgid "My Activities"
@@ -3680,7 +3687,7 @@ msgstr ""
 #. module: project
 #: model:project.project,name:project.project_template_1
 msgid "Product Launch Campaign"
-msgstr ""
+msgstr "Campanie de lansare produs"
 
 #. module: project
 #. odoo-javascript
@@ -4533,9 +4540,10 @@ msgstr "Partajează sarcina"
 #. odoo-javascript
 #: code:addons/project/static/src/views/project_task_control_panel/project_task_control_panel.xml:0
 msgid "Show Sub-Tasks"
-msgstr ""
+msgstr "Afișează sub-sarcinile"
 
 #. module: project
+#: model_terms:ir.ui.view,arch_db:project.project_update_view_search
 #: model_terms:ir.ui.view,arch_db:project.view_project_project_filter
 #: model_terms:ir.ui.view,arch_db:project.view_task_search_form
 msgid "Show all records whose next activity date is past"
@@ -4879,7 +4887,7 @@ msgstr "Repetarea sarcinilor"
 #. module: project
 #: model:ir.model,name:project.model_task_share_wizard
 msgid "Task Sharing"
-msgstr ""
+msgstr "Partajare sarcină"
 
 #. module: project
 #: model:ir.model,name:project.model_project_task_type
@@ -4952,7 +4960,7 @@ msgstr "Sarcină anulată"
 #: code:addons/project/models/project_task.py:0
 #: code:addons/project/static/src/actions/client_actions.js:0
 msgid "Task converted to template"
-msgstr ""
+msgstr "Sarcină convertită în șablon"
 
 #. module: project
 #: model:mail.message.subtype,description:project.mt_task_done
@@ -5347,6 +5355,8 @@ msgid ""
 "This task is currently a template. Would you like to convert it back into a "
 "regular task?"
 msgstr ""
+"Această sarcină este în prezent un șablon. Doriți să o convertiți înapoi "
+"într-o sarcină obișnuită?"
 
 #. module: project
 #. odoo-javascript
@@ -5481,6 +5491,7 @@ msgid "Today"
 msgstr "Astăzi"
 
 #. module: project
+#: model_terms:ir.ui.view,arch_db:project.project_update_view_search
 #: model_terms:ir.ui.view,arch_db:project.view_project_project_filter
 #: model_terms:ir.ui.view,arch_db:project.view_task_search_form
 msgid "Today Activities"
@@ -5490,7 +5501,7 @@ msgstr "Activitățile de astăzi"
 #. odoo-javascript
 #: code:addons/project/static/src/views/project_task_control_panel/project_task_control_panel.xml:0
 msgid "Top Menu"
-msgstr "Top Menu"
+msgstr "Meniu principal"
 
 #. module: project
 #. odoo-javascript
@@ -5755,8 +5766,8 @@ msgstr "Setări utilizator"
 
 #. module: project
 #: model:res.groups,comment:project.group_project_user
-msgid "User can user the your employees' schedule"
-msgstr "Utilizatorul poate utiliza programul angajaților dvs."
+msgid "User: Can manage tasks in projects shared with them."
+msgstr "Utilizator: poate gestiona sarcinile din proiectele partajate cu el."
 
 #. module: project
 #: model_terms:ir.ui.view,arch_db:project.view_project_kanban
@@ -5961,6 +5972,7 @@ msgstr "Puteți deschide sub-sarcinile din cardul kanban!"
 #: model:ir.model.constraint,message:project.constraint_project_task_recurring_task_has_no_parent
 msgid "You cannot convert this task into a sub-task because it is recurrent."
 msgstr ""
+"Nu puteți converti această sarcină în sub-sarcină deoarece este recurentă."
 
 #. module: project
 #: model_terms:ir.ui.view,arch_db:project.view_project_project_stage_delete_wizard
@@ -6297,6 +6309,15 @@ msgstr "👤 Nealocat"
 #: code:addons/project/models/project_task.py:0
 msgid "🔒 Private"
 msgstr "🔒 Privat"
+
+#~ msgid " All internal users and invited portal users"
+#~ msgstr " Toți utilizatorii interni și utilizatorii de portal invitați"
+
+#~ msgid "Administrator can manage the employees' schedule"
+#~ msgstr "Administratorul poate gestiona programul angajaților"
+
+#~ msgid "User can user the your employees' schedule"
+#~ msgstr "Utilizatorul poate utiliza programul angajaților dvs."
 
 #~ msgid ""
 #~ "\n"

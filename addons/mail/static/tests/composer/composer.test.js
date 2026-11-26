@@ -30,6 +30,7 @@ import { beforeEach, describe, expect, test } from "@odoo/hoot";
 import { Deferred, animationFrame, tick } from "@odoo/hoot-mock";
 import {
     Command,
+    clickSave,
     getService,
     makeDialogMockEnv,
     onRpc,
@@ -39,7 +40,7 @@ import {
 } from "@web/../tests/web_test_helpers";
 
 import { Composer } from "@mail/core/common/composer";
-import { edit, press, queryFirst } from "@odoo/hoot-dom";
+import { edit, press, queryFirst, waitFor } from "@odoo/hoot-dom";
 import { browser } from "@web/core/browser/browser";
 import { MailComposerFormController } from "@mail/chatter/web/mail_composer_form";
 import { useSubEnv } from "@odoo/owl";
@@ -879,6 +880,29 @@ test("composer: drop attachments", async () => {
     await contains(".o-mail-AttachmentContainer:not(.o-isUploading)", { count: 3 });
 });
 
+test("composer: drop attachments on message in edition", async () => {
+    const pyEnv = await startServer();
+    const channelId = pyEnv["discuss.channel"].create({ name: "General" });
+    pyEnv["mail.message"].create({
+        author_id: serverState.partnerId,
+        body: "my message",
+        model: "discuss.channel",
+        res_id: channelId,
+        message_type: "comment",
+    });
+    const file = new File(["hello, world"], "text.txt", { type: "text/plain" });
+    await start();
+    await openDiscuss(channelId);
+    await click(".o-mail-Message [title='Edit']");
+    await contains(".o-mail-Message .o-mail-Composer-input");
+    await dragenterFiles(".o-mail-Message-body", [file]);
+    await contains(".o-Dropzone");
+    await dropFiles(".o-Dropzone.o-mail-Composer-dropzone", [file]);
+    await contains(
+        ".o-mail-Message .o-mail-Composer .o-mail-AttachmentContainer:not(.o-isUploading)"
+    );
+});
+
 test("composer: add an attachment", async () => {
     const pyEnv = await startServer();
     const channelId = pyEnv["discuss.channel"].create({ name: "General" });
@@ -1038,6 +1062,47 @@ test("removing attachment from composer should not delete it from template", asy
     expect(updatedTemplate.attachment_ids).toEqual([attachmentId], {
         message: "The attachment must remain on the template after being removed from the composer",
     });
+});
+
+test("a file dropped in a composer for several records is uploaded once", async () => {
+    patchWithCleanup(MailComposerFormController.prototype, {
+        setup() {
+            if (!this.env.dialogData) {
+                useSubEnv({ dialogData: {} });
+            }
+            super.setup();
+        },
+    });
+    const pyEnv = await startServer();
+    const [partnerId_1, partnerId_2] = pyEnv["res.partner"].create([
+        { name: "Alice" },
+        { name: "Bob" },
+    ]);
+    registerArchs({
+        "mail.compose.message,false,form": `
+            <form string="Compose Email" js_class="mail_composer_form">
+                <field name="model" invisible="1"/>
+                <field name="res_ids" invisible="1"/>
+                <field name="attachment_ids" widget="mail_composer_attachment_list"/>
+            </form>`,
+    });
+    onRpc("/mail/attachment/upload", async (request) => {
+        const body = await request.clone().formData();
+        expect.step(`upload on ${body.get("thread_id")}`);
+    });
+    onRpc("web_save", () => expect.step("web_save"));
+    await start();
+    const composerId = pyEnv["mail.compose.message"].create({
+        model: "res.partner",
+        res_ids: JSON.stringify([partnerId_1, partnerId_2]),
+    });
+    await openFormView("mail.compose.message", composerId);
+    const file = new File(["hello, world"], "text.txt", { type: "text/plain" });
+    await dragenterFiles(".o_form_renderer", [file]);
+    await dropFiles(".o-Dropzone", [file]);
+    await waitFor(".o_field_mail_composer_attachment_list:contains(text.txt)");
+    await clickSave();
+    await expect.waitForSteps([`upload on ${partnerId_1}`, "web_save"]);
 });
 
 test("remove an uploading attachment", async () => {
@@ -1941,4 +2006,61 @@ test("mentions can be correctly cut with ctrl+A and ctrl+X", async () => {
     cut(editor);
     await contains(editor.editable.querySelector("i.fa-hashtag"), { count: 0 });
     await contains(editor.editable, { textContent: "" });
+});
+
+test("discard stale mention when replacing it with a longer partner mention", async () => {
+    const pyEnv = await startServer();
+    const johnId = pyEnv["res.partner"].create({
+        email: "john@odoo.com",
+        name: "John",
+    });
+    const johnDoeId = pyEnv["res.partner"].create({
+        email: "john.doe@odoo.com",
+        name: "John Doe",
+    });
+    const channelId = pyEnv["discuss.channel"].create({
+        name: "General",
+        channel_member_ids: [
+            Command.create({ partner_id: serverState.partnerId }),
+            Command.create({ partner_id: johnId }),
+            Command.create({ partner_id: johnDoeId }),
+        ],
+    });
+
+    await start();
+    await openDiscuss(channelId);
+
+    await insertText(".o-mail-Composer-input", "@John");
+    await click(".o-mail-Composer-suggestion strong", { text: "John" });
+    await contains(".o-mail-Composer-input", { value: "@John " });
+    // Continue typing to replace the initially selected mention.
+    await press("Backspace");
+    await insertText(".o-mail-Composer-input", " Doe");
+    await click(".o-mail-Composer-suggestion strong", { text: "John Doe" });
+    await contains(".o-mail-Composer-input", { value: "@John Doe " });
+
+    await press("Enter");
+
+    await contains(".o-mail-Message a", { text: "@John Doe" });
+});
+
+test("mention partner whose name ends with a space at the end of the message", async () => {
+    const pyEnv = await startServer();
+    const partnerId = pyEnv["res.partner"].create({
+        email: "zara@odoo.com",
+        name: "Zara Space ",
+    });
+    const channelId = pyEnv["discuss.channel"].create({
+        name: "General",
+        channel_member_ids: [
+            Command.create({ partner_id: serverState.partnerId }),
+            Command.create({ partner_id: partnerId }),
+        ],
+    });
+    await start();
+    await openDiscuss(channelId);
+    await insertText(".o-mail-Composer-input", "@Zara");
+    await click(".o-mail-Composer-suggestion strong", { text: "Zara Space" });
+    await press("Enter");
+    await contains(".o-mail-Message a.o_mail_redirect", { text: "@Zara Space" });
 });

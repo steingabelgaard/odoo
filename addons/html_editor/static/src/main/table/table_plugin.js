@@ -1,7 +1,12 @@
 import { Plugin } from "@html_editor/plugin";
 import { baseContainerGlobalSelector } from "@html_editor/utils/base_container";
 import { isBlock } from "@html_editor/utils/blocks";
-import { fillEmpty, fillShrunkPhrasingParent, removeClass } from "@html_editor/utils/dom";
+import {
+    fillEmpty,
+    fillShrunkPhrasingParent,
+    removeClass,
+    removeStyle,
+} from "@html_editor/utils/dom";
 import {
     getDeepestPosition,
     isProtected,
@@ -18,6 +23,7 @@ import {
     descendants,
     firstLeaf,
     lastLeaf,
+    selectElements,
 } from "@html_editor/utils/dom_traversal";
 import { parseHTML } from "@html_editor/utils/html";
 import { DIRECTIONS, leftPos, rightPos, nodeSize } from "@html_editor/utils/position";
@@ -27,7 +33,6 @@ import { getColumnIndex, getRowIndex, getTableCells } from "@html_editor/utils/t
 import { isBrowserFirefox } from "@web/core/browser/feature_detection";
 import { getActiveHotkey } from "@web/core/hotkeys/hotkey_service";
 import { isHtmlContentSupported } from "@html_editor/core/selection_plugin";
-import { rgbaToHex } from "@web/core/utils/colors";
 
 export const BORDER_SENSITIVITY = 5;
 
@@ -120,6 +125,7 @@ export class TablePlugin extends Plugin {
         clean_for_save_handlers: ({ root }) => this.deselectTable(root),
         before_line_break_handlers: this.resetTableSelection.bind(this),
         before_split_block_handlers: this.resetTableSelection.bind(this),
+        before_insert_processors: this.normalizeTableStructure.bind(this),
 
         /** Overrides */
         tab_overrides: withSequence(20, this.handleTab.bind(this)),
@@ -145,7 +151,10 @@ export class TablePlugin extends Plugin {
                 return true;
             }
         },
-        normalize_handlers: this.distributeTableColorsToAllCells.bind(this),
+        normalize_handlers: [
+            this.distributeTableColorsToAllCells.bind(this),
+            this.populateTableSpans.bind(this),
+        ],
         overlay_selection_target_rect_providers: this.getTableSelectionRangeRect.bind(this),
         selected_background_color_providers: withSequence(
             5,
@@ -178,6 +187,23 @@ export class TablePlugin extends Plugin {
             }
         });
         this.onMousemove = this.onMousemove.bind(this);
+
+        this.normalizeTableStructure(this.editable);
+        // A previous version set the width and margin on tbody, move them back.
+        this.editable.querySelectorAll("table").forEach((table) => {
+            // A previous version removed both properties from the table when it moved
+            // them, so a table that still has one of them was never migrated.
+            if (table.style.width || table.style.marginLeft) {
+                return;
+            }
+            const tBody = table.tBodies[0];
+            for (const property of ["width", "margin-left"]) {
+                if (tBody.style[property]) {
+                    table.style[property] = tBody.style[property];
+                    removeStyle(tBody, property);
+                }
+            }
+        });
     }
 
     handleTab() {
@@ -215,7 +241,9 @@ export class TablePlugin extends Plugin {
         [...root.querySelectorAll("table")]
             .filter((table) => table.style["color"] || table.style["backgroundColor"])
             .forEach((table) => {
-                const tds = table.querySelectorAll("td");
+                const tds = [...table.querySelectorAll("td")].filter(
+                    (td) => closestElement(td, "table") === table
+                );
                 for (const td of tds) {
                     td.style["color"] = td.style["color"] || table.style["color"];
                     td.style["backgroundColor"] =
@@ -1338,25 +1366,21 @@ export class TablePlugin extends Plugin {
             return null;
         }
 
-        const firstStyle = getComputedStyle(selectedTds[0]);
-        const backgroundColor = firstStyle.backgroundColor;
-        const backgroundImage = firstStyle.backgroundImage;
-        // If the first selected cell doesn't have any background style, we
-        // consider that there's no common background style.
-        if (backgroundImage === "none" && backgroundColor === "rgba(0, 0, 0, 0)") {
-            return null;
-        }
-
-        const allSameStyle = selectedTds.slice(1).every((td) => {
-            const s = getComputedStyle(td);
-            return s.backgroundColor === backgroundColor && s.backgroundImage === backgroundImage;
-        });
+        const backgroundColor = this.dependencies.color.getElementColors(
+            selectedTds[0]
+        ).backgroundColor;
+        const allSameStyle = selectedTds
+            .slice(1)
+            .every(
+                (td) =>
+                    this.dependencies.color.getElementColors(td).backgroundColor === backgroundColor
+            );
 
         if (!allSameStyle) {
             return "#00000000";
         }
 
-        return backgroundImage !== "none" ? backgroundImage : rgbaToHex(backgroundColor);
+        return backgroundColor;
     }
 
     adjustTargetedNodes(targetedNodes) {
@@ -1392,6 +1416,45 @@ export class TablePlugin extends Plugin {
             focusNode: anchorTD.lastChild,
             focusOffset: nodeSize(anchorTD.lastChild),
         });
+    }
+
+    /**
+     * Normalize the structure of all tables contained in `container`.
+     *
+     * Ensures every table has a `<tbody>` and merges or converts `<thead>`
+     * elements when necessary. Table operations rely on the presence of a
+     * `<tbody>`, so every table must contain one.
+     *
+     * @param {HTMLElement | DocumentFragment} container
+     * @returns {HTMLElement | DocumentFragment}
+     */
+    normalizeTableStructure(container) {
+        container.querySelectorAll("table").forEach((table) => {
+            let tbody = table.tBodies[0];
+            const thead = table.tHead;
+
+            if (thead) {
+                const thChildren = thead.querySelectorAll("th");
+                thChildren.forEach((th) => th.classList.add("o_table_header"));
+
+                if (tbody) {
+                    // If a <tbody> already exists, move all rows from
+                    // <thead> into the start of <tbody>.
+                    tbody.prepend(...thead.rows);
+                    thead.remove();
+                } else {
+                    // Otherwise, replace the <thead> with <tbody>
+                    tbody = this.dependencies.dom.setTagName(thead, "TBODY");
+                }
+            }
+
+            if (!tbody) {
+                tbody = table.ownerDocument.createElement("tbody");
+                tbody.innerHTML = `<tr><td><div class="o-paragraph"><br></div></td></tr>`;
+                table.append(tbody);
+            }
+        });
+        return container;
     }
 
     /**
@@ -1444,5 +1507,61 @@ export class TablePlugin extends Plugin {
         }
         this.deselectTable(clonedContents);
         return clonedContents;
+    }
+
+    populateTableSpans(root) {
+        for (const table of selectElements(root, "table")) {
+            const matrix = [];
+            let width = 0;
+
+            // Build the logical matrix.
+            for (let r = 0; r < table.rows.length; r++) {
+                const row = table.rows[r];
+                matrix[r] ||= [];
+
+                let c = 0;
+                for (const cell of row.cells) {
+                    while (matrix[r][c] !== undefined) {
+                        c++;
+                    }
+
+                    const rowspan = cell.rowSpan;
+                    const colspan = cell.colSpan;
+                    for (let dr = 0; dr < rowspan; dr++) {
+                        matrix[r + dr] ||= [];
+
+                        for (let dc = 0; dc < colspan; dc++) {
+                            matrix[r + dr][c + dc] = dr === 0 && dc === 0 ? cell : null;
+                        }
+                    }
+
+                    cell.removeAttribute("rowspan");
+                    cell.removeAttribute("colspan");
+
+                    c += colspan;
+                    width = Math.max(width, c);
+                }
+            }
+
+            // Populate each row in place.
+            for (let r = 0; r < table.rows.length; r++) {
+                const row = table.rows[r];
+                matrix[r] ||= [];
+                let domIndex = 0;
+
+                for (let c = 0; c < width; c++) {
+                    const entry = matrix[r][c];
+                    if (!entry) {
+                        const cell = this.document.createElement("td");
+                        const baseContainer = this.dependencies.baseContainer.createBaseContainer();
+                        baseContainer.append(this.document.createElement("br"));
+                        cell.append(baseContainer);
+                        row.insertBefore(cell, row.children[domIndex] ?? null);
+                    }
+                    domIndex++;
+                }
+            }
+        }
+        return root;
     }
 }

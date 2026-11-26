@@ -129,7 +129,10 @@ class StripeController(http.Controller):
                         has_more = additional_refunds['has_more']
 
                     # Process the refunds for which a refund transaction has not been created yet.
-                    processed_refund_ids = tx_sudo.child_transaction_ids.filtered(
+                    # Include refunds of capture transactions, as they are grandchildren of the
+                    # source transaction found from the charge.
+                    child_txs = tx_sudo.child_transaction_ids
+                    processed_refund_ids = (child_txs | child_txs.child_transaction_ids).filtered(
                         lambda tx: tx.operation == 'refund'
                     ).mapped('provider_reference')
                     for refund in filter(lambda r: r['id'] not in processed_refund_ids, refunds):
@@ -199,7 +202,7 @@ class StripeController(http.Controller):
         webhook_secret = stripe_utils.get_webhook_secret(tx_sudo.provider_id)
         if not webhook_secret:
             _logger.warning("ignored webhook event due to undefined webhook secret")
-            return
+            raise Forbidden()
 
         notification_payload = request.httprequest.data.decode('utf-8')
         signature_entries = request.httprequest.headers['Stripe-Signature'].split(',')

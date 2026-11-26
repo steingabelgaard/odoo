@@ -44,7 +44,11 @@ class HrLeaveType(models.Model):
     name = fields.Char('Time Off Type', required=True, translate=True)
     sequence = fields.Integer(default=100,
         help='The type with the smallest sequence is the default value in time off request')
-    create_calendar_meeting = fields.Boolean(string="Display Time Off in Calendar", default=True)
+    create_calendar_meeting = fields.Boolean(
+        string="Display Time Off in Calendar",
+        default=True,
+        help="If this field is checked, every leave request of this type will have a corresponding entry in the calendar application. There will be no entry if this stays unchecked."
+    )
     color = fields.Integer(string='Color', help="The color selected here will be used in every screen with the time off type.")
     icon_id = fields.Many2one('ir.attachment', string='Cover Image', domain="[('res_model', '=', 'hr.leave.type'), ('res_field', '=', 'icon_id')]")
     active = fields.Boolean('Active', default=True,
@@ -503,6 +507,7 @@ class HrLeaveType(models.Model):
             ignored_leave_ids=self.env.context.get('ignored_leave_ids')
         )._get_consumed_leaves(self, target_date)
         leave_type_requires_allocation = self.filtered(lambda lt: lt.requires_allocation)
+        is_holiday_user = self.env.user.has_group('hr_holidays.group_hr_holidays_user')
 
         for employee in employees:
             for leave_type in leave_type_requires_allocation:
@@ -528,6 +533,7 @@ class HrLeaveType(models.Model):
                         'allows_negative': leave_type.allows_negative,
                         'max_allowed_negative': leave_type.max_allowed_negative,
                         'employee_company': employee.company_id.id,
+                        'can_request_allocation': leave_type.employee_requests or is_holiday_user,
                     },
                     leave_type.requires_allocation,
                     leave_type.id)

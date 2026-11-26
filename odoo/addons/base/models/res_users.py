@@ -532,6 +532,12 @@ class ResUsers(models.Model):
                         _('The action "%s" cannot be set as the home action because it requires a record to be selected beforehand.', action.name)
                     )
 
+    @api.constrains('email', 'share')
+    def _check_email(self):
+        for user in self:
+            if user.share and len(tools.email_normalize_all(user.email)) > 1:
+                raise ValidationError(_('The user cannot have more than one email address.'))
+
     @api.constrains('group_ids')
     def _check_disjoint_groups(self):
         """We check that no users are both portal and users (same with public).
@@ -1585,6 +1591,8 @@ class ResUsersApikeys(models.Model):
         max_duration = max(group.api_key_duration for group in self.env.user.all_group_ids) or 1.0
         if date > datetime.datetime.now() + datetime.timedelta(days=max_duration):
             raise ValidationError(_("You cannot exceed %(duration)s days.", duration=max_duration))
+        if date <= datetime.datetime.now():
+            raise ValidationError(_("You cannot set an expiration date in the past."))
 
     def _generate(self, scope, name, expiration_date):
         """Generates an api key.

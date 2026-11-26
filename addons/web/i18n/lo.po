@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-19 17:36+0000\n"
-"PO-Revision-Date: 2026-06-21 07:39+0000\n"
+"POT-Creation-Date: 2026-10-24 17:38+0000\n"
+"PO-Revision-Date: 2026-08-14 07:18+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://translate.odoo.com/projects/odoo-19/web/lo/>\n"
 "Language: lo\n"
@@ -1744,6 +1744,7 @@ msgstr "ປ່ຽນເປັນ webp"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copied"
@@ -1754,6 +1755,12 @@ msgstr "ຄັດລອກແລ້ວ"
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copy"
 msgstr "ຄັດລອກ"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
+msgid "Copy Arch"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -5974,6 +5981,12 @@ msgstr "ບັນທຶກດ້ວຍຕົນເອງ"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/views/fields/translation_button.js:0
+msgid "Save this record and its parent to translate"
+msgstr "ບັນທຶກລາຍການນີ້ ແລະ ລາຍການຫຼັກຂອງມັນເພື່ອແປ"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/fields/many2one/many2one.xml:0
 msgid "Scan barcode"
 msgstr "ສະແກນບາໂຄ້ດ"
@@ -6008,6 +6021,12 @@ msgstr "ຄົ້ນຫາ"
 #: code:addons/web/static/src/views/calendar/calendar_filter_section/calendar_filter_section.js:0
 msgid "Search More..."
 msgstr "ຄົ້ນຫາເພີ່ມເຕີມ..."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/reference/reference_field.js:0
+msgid "Search a record..."
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -6312,6 +6331,12 @@ msgstr "Shinkansen"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "Shinto"
 msgstr "Shinto"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Shortcuts"
+msgstr "ທາງລັດ"
 
 #. module: web
 #. odoo-javascript
@@ -6681,16 +6706,6 @@ msgid "Text file"
 msgstr "ໄຟລ໌ຂໍ້ຄວາມ"
 
 #. module: web
-#: model:ir.model.fields,help:web.field_base_document_layout__vat
-msgid ""
-"The Tax Identification Number. Values here will be validated based on the "
-"country format. You can use '/' to indicate that the partner is not subject "
-"to tax."
-msgstr ""
-"ເລກປະຈຳຕົວຜູ້ເສຍພາສີ. ຄ່າຢູ່ບ່ອນນີ້ຈະຖືກກວດສອບຕາມຮູບແບບຂອງແຕ່ລະປະເທດ. ທ່ານສາມາດໃຊ້ '/' "
-"ເພື່ອລະບຸວ່າຄູ່ຄ້າບໍ່ໄດ້ຢູ່ໃນຂ່າຍເສຍພາສີ."
-
-#. module: web
 #. odoo-python
 #: code:addons/web/controllers/action.py:0
 msgid "The action “%s” does not exist"
@@ -6713,6 +6728,14 @@ msgstr "ບໍ່ສາມາດຕິດຕັ້ງແອັບຯດ້ວຍ
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 msgid "The app seems to be installed on your device"
 msgstr "ເບິ່ງຄືວ່າແອັບຯຖືກຕິດຕັ້ງຢູ່ໃນອຸປະກອນຂອງທ່ານແລ້ວ"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/search/search_arch_parser.js:0
+msgid ""
+"The autocomplete value for %(field)s has not been found: the record with id %"
+"(id)s doesn't seem to exist"
+msgstr ""
 
 #. module: web
 #. odoo-python
@@ -7776,6 +7799,11 @@ msgstr "ທ່ານສາມາດຕິດຕັ້ງແອັບຯໄດ້
 #: code:addons/web/models/properties_base_definition.py:0
 msgid "You can not read that field definition."
 msgstr "ທ່ານບໍ່ສາມາດອ່ານຄຳນິຍາມຂອງຟິວນັ້ນໄດ້."
+
+#. module: web
+#: model:ir.model.fields,help:web.field_base_document_layout__vat
+msgid "You can use '/' to indicate that the customer has no Tax ID."
+msgstr "ທ່ານສາມາດໃຊ້ '/' ເພື່ອລະບຸວ່າລູກຄ້າບໍ່ມີລະຫັດປະຈຳຕົວຜູ້ເສຍພາສີ."
 
 #. module: web
 #. odoo-javascript
@@ -26857,6 +26885,14 @@ msgstr "ລັບ"
 msgid "空"
 msgstr "ວ່າງ"
 
+#~ msgid ""
+#~ "The Tax Identification Number. Values here will be validated based on the "
+#~ "country format. You can use '/' to indicate that the partner is not "
+#~ "subject to tax."
+#~ msgstr ""
+#~ "ເລກປະຈຳຕົວຜູ້ເສຍພາສີ. ຄ່າຢູ່ບ່ອນນີ້ຈະຖືກກວດສອບຕາມຮູບແບບຂອງແຕ່ລະປະເທດ. ທ່ານສາມາດໃຊ້ '/' "
+#~ "ເພື່ອລະບຸວ່າຄູ່ຄ້າບໍ່ໄດ້ຢູ່ໃນຂ່າຍເສຍພາສີ."
+
 #~ msgid "Memory limit (in bytes)"
 #~ msgstr "ຂີດຈຳກັດໜ່ວຍຄວາມຈຳ (ເປັນໄບຕ໌)"
 
@@ -27459,9 +27495,6 @@ msgstr "ວ່າງ"
 
 #~ msgid "Share with all users"
 #~ msgstr "ແບ່ງປັນໃຫ້ກັບຜູ້ໃຊ້ທັງໝົດ"
-
-#~ msgid "Shortcuts"
-#~ msgstr "ທາງລັດ"
 
 #~ msgid "Size:"
 #~ msgstr "ຂະໜາດ:"

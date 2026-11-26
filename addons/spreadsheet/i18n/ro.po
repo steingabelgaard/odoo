@@ -2,17 +2,17 @@
 # This file contains the translation of the following modules:
 # * spreadsheet
 #
-# "Tiffany Chang (tic)" <tic@odoo.com>, 2025.
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
-# Dorin Hongu <dhongu@gmail.com>, 2025.
+# "Tiffany Chang (tic)" <tic@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Dorin Hongu <dhongu@gmail.com>, 2025, 2026.
 # Odoo Translation Bot <c3p@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-19 17:36+0000\n"
-"PO-Revision-Date: 2026-04-13 20:51+0000\n"
-"Last-Translator: Odoo Translation Bot <c3p@odoo.com>\n"
+"POT-Creation-Date: 2026-11-20 17:37+0000\n"
+"PO-Revision-Date: 2026-11-20 09:36+0000\n"
+"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-19/"
 "spreadsheet/ro/>\n"
 "Language: ro\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -547,7 +547,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "A reference to a cell."
-msgstr ""
+msgstr "O referință la o celulă."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -645,7 +645,7 @@ msgstr "Valoarea absolută a unui număr."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/actions/spreadsheet_download_action.js:0
 msgid "Access Error"
-msgstr ""
+msgstr "Eroare acces"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -696,9 +696,8 @@ msgstr "Actual/365"
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
-#, fuzzy
 msgid "Actual/Actual"
-msgstr "Actual/Actual"
+msgstr "Real/Real"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -757,6 +756,24 @@ msgstr "Adaugă indicator calculat"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Add filters"
 msgstr "Adaugă filtre"
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid "Add missing columns"
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid "Add missing columns and rows"
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid "Add missing rows"
+msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1392,7 +1409,7 @@ msgstr "Șir sau interval care conține setul de date de luat în considerare."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Array result was not expanded because it would overwrite data."
-msgstr ""
+msgstr "Rezultatul matricei nu a fost extins deoarece ar suprascrie date."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1881,6 +1898,15 @@ msgstr "Nu se poate deschide linkul deoarece foaia legată este ascunsă."
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
+"Cannot perform this action on merged cells. Unmerge the cells and try again."
+msgstr ""
+"Nu se poate efectua această acțiune asupra celulelor îmbinate. Separă "
+"celulele și încearcă din nou."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Cannot remove duplicates for an unknown reason"
 msgstr "Nu se pot elimina duplicatele dintr-un motiv necunoscut"
 
@@ -2072,7 +2098,7 @@ msgstr "Tip grafic"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Checkbox"
-msgstr "Checkbox"
+msgstr "Casetă de bifare"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2081,6 +2107,8 @@ msgid ""
 "Checks whether there is a reference to a cell that contains a formula, and "
 "returns TRUE or FALSE."
 msgstr ""
+"Verifică dacă există o referință la o celulă care conține o formulă și "
+"returnează TRUE sau FALSE."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2159,7 +2187,7 @@ msgstr "Faceți clic pentru a selecta celula"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Clip"
-msgstr "Clip"
+msgstr "Fragment"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2357,6 +2385,8 @@ msgid ""
 "Compatibility version of ODOO.FILTER.VALUE for v18 spreadsheets. Required "
 "for date filters. Optional for others."
 msgstr ""
+"Versiune de compatibilitate pentru ODOO.FILTER.VALUE din foile de calcul "
+"v18. Obligatorie pentru filtrele de dată. Opțională pentru celelalte."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2863,7 +2893,7 @@ msgstr "Închis"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Data"
-msgstr "Data"
+msgstr "Date"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2918,7 +2948,7 @@ msgstr "Serie de date"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Data validation"
-msgstr "Data validation"
+msgstr "Validarea datelor"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -4111,7 +4141,7 @@ msgstr "Doar pentru tabele bazate pe formule de tip matrice"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Force"
-msgstr "Forțează"
+msgstr "Forță"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -4899,6 +4929,8 @@ msgid ""
 "In [[FUNCTION_NAME]], the number of columns of the first matrix (%s) must be "
 "equal to the           number of rows of the second matrix (%s)."
 msgstr ""
+"În [[FUNCTION_NAME]], numărul de coloane din prima matrice (%s) trebuie să "
+"fie egal cu numărul de rânduri din a doua matrice (%s)."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5167,7 +5199,7 @@ msgstr "Expresie invalidă"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Invalid formula"
-msgstr "Formulă nevalidă"
+msgstr "Formulă invalidă"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5228,7 +5260,7 @@ msgstr "Referință nevalidă"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Invalid regular expression"
-msgstr ""
+msgstr "Expresie regulată nevalidă"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5788,7 +5820,7 @@ msgstr "Maxim de valori dintr-un interval de tip tabel."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Maximum value"
-msgstr "Valoare maximă"
+msgstr "Valoare Maximă"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6198,7 +6230,7 @@ msgstr "Următoarea dată a cuponului după data decontării."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/hooks.js:0
 msgid "No"
-msgstr ""
+msgstr "Nu"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6492,19 +6524,19 @@ msgstr "Diagramă Bară Odoo"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/chart/plugins/odoo_chart_core_plugin.js:0
 msgid "Odoo Combo Chart"
-msgstr ""
+msgstr "Grafic combinat Odoo"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/chart/plugins/odoo_chart_core_plugin.js:0
 msgid "Odoo Funnel Chart"
-msgstr ""
+msgstr "Grafic pâlnie Odoo"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/chart/plugins/odoo_chart_core_plugin.js:0
 msgid "Odoo Geo Chart"
-msgstr ""
+msgstr "Grafic geografic Odoo"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6522,7 +6554,7 @@ msgstr "Diagramă Plăcintă Odoo"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/chart/plugins/odoo_chart_core_plugin.js:0
 msgid "Odoo Pyramid Chart"
-msgstr ""
+msgstr "Grafic piramidă Odoo"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6534,7 +6566,7 @@ msgstr "Diagrama radar Odoo"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/chart/plugins/odoo_chart_core_plugin.js:0
 msgid "Odoo Scatter Chart"
-msgstr ""
+msgstr "Grafic dispersie Odoo"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6546,19 +6578,19 @@ msgstr "Foaie de Calcul Odoo"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/chart/plugins/odoo_chart_core_plugin.js:0
 msgid "Odoo Sunburst Chart"
-msgstr ""
+msgstr "Grafic Sunburst Odoo"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/chart/plugins/odoo_chart_core_plugin.js:0
 msgid "Odoo Treemap Chart"
-msgstr ""
+msgstr "Grafic Treemap Odoo"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/chart/plugins/odoo_chart_core_plugin.js:0
 msgid "Odoo Waterfall Chart"
-msgstr ""
+msgstr "Grafic cascadă Odoo"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6668,7 +6700,7 @@ msgstr "Format pensulă"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Parser"
-msgstr "Parser"
+msgstr "Analizor"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6760,7 +6792,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Pivot #%(formulaId)s"
-msgstr "Pivot #%(formulaId)s"
+msgstr "Tabel pivot nr. %(formulaId)s"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6772,7 +6804,7 @@ msgstr "Pivot #%(pivot_id)s"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Pivot #%s"
-msgstr "Pivot #%s"
+msgstr "Tabel pivot nr. %s"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6843,7 +6875,7 @@ msgstr "Polinomial"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Pop out chart"
-msgstr "Pop out chart"
+msgstr "Desprinde graficul"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -7112,7 +7144,7 @@ msgstr "Acces doar în citire"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Red"
-msgstr "Roșu(ie)"
+msgstr "Rosu"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -7317,7 +7349,7 @@ msgstr "Returnează valoarea curentă a unui filtru de foaie de calcul."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/pivot/pivot_functions.js:0
 msgid "Return the label of the current value of a spreadsheet filter."
-msgstr ""
+msgstr "Returnează eticheta valorii curente a unui filtru din foaia de calcul."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -7801,7 +7833,7 @@ msgstr "Selectează tot"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Semi-annual"
-msgstr ""
+msgstr "Semestrial"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8000,7 +8032,7 @@ msgstr "Afișează valorile ca"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/global_filters/helpers.js:0
 msgid "Since %(from)s"
-msgstr ""
+msgstr "Începând cu %(from)s"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8064,7 +8096,7 @@ msgstr "Sortează descrescător (Z ⟶ A)"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Sort pivot"
-msgstr ""
+msgstr "Sortează tabelul pivot"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8076,7 +8108,7 @@ msgstr "Interval de sortare"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Sorted on column (%(ascOrDesc)s):"
-msgstr ""
+msgstr "Sortat după coloană (%(ascOrDesc)s):"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8117,6 +8149,7 @@ msgstr "Interval specific"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Specifies how to match search_key with the items in lookup_range. "
 msgstr ""
+"Specifică modul de comparare a search_key cu elementele din lookup_range."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8125,6 +8158,8 @@ msgid ""
 "Specifies the search mode to use. By default, a first to last search will be "
 "used."
 msgstr ""
+"Specifică modul de căutare. Implicit, se folosește căutarea de la primul "
+"element la ultimul."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8142,13 +8177,13 @@ msgstr "Intervalul de extindere nu este gol"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Split dataset by columns"
-msgstr ""
+msgstr "Împarte setul de date pe coloane"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Split dataset by rows"
-msgstr ""
+msgstr "Împarte setul de date pe rânduri"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8162,7 +8197,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Split text into columns"
-msgstr "Split text into columns"
+msgstr "Împarte textul în coloane"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8176,6 +8211,8 @@ msgstr "Împărțiți textul în coloane"
 msgid ""
 "Splits text into rows or columns using specified column and row delimiters."
 msgstr ""
+"Împarte textul în rânduri sau coloane folosind delimitatorii de coloană și "
+"rând specificați."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -12457,11 +12494,9 @@ msgstr "Această operațiune nu este permisă cu mai multe selecții."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"This operation is not possible due to a merge. Please remove the merges "
-"first than try again."
+"This operation would cause tables to overlap. Move or remove the conflicting "
+"table and try again."
 msgstr ""
-"Această operațiune nu este posibilă din cauza unei îmbinări. Vă rugăm să "
-"eliminați mai întâi fuzionările decât să încercați din nou."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -14037,6 +14072,13 @@ msgstr "Ieri"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "zero"
 msgstr "zero"
+
+#~ msgid ""
+#~ "This operation is not possible due to a merge. Please remove the merges "
+#~ "first than try again."
+#~ msgstr ""
+#~ "Această operațiune nu este posibilă din cauza unei îmbinări. Vă rugăm să "
+#~ "eliminați mai întâi fuzionările decât să încercați din nou."
 
 #~ msgid ""
 #~ "An unexpected error occurred while pasting content.\n"

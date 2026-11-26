@@ -387,3 +387,85 @@ describe("Editor config initialization", () => {
         });
     });
 });
+
+describe("table normalization", () => {
+    test("should normalize complex table spans", async () => {
+        await testEditor({
+            contentBefore: unformat(`
+                <table>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2" colspan="2">A</td>
+                            <td>B</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">C</td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td rowspan="2">E</td>
+                            <td>F</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">G</td>
+                        </tr>
+                    </tbody>
+                </table>
+            `),
+            contentAfter: unformat(`
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>A</td>
+                            <td><p><br></p></td>
+                            <td>B</td>
+                            <td><p><br></p></td>
+                        </tr>
+                        <tr>
+                            <td><p><br></p></td>
+                            <td><p><br></p></td>
+                            <td>C</td>
+                            <td><p><br></p></td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>E</td>
+                            <td>F</td>
+                            <td><p><br></p></td>
+                        </tr>
+                        <tr>
+                            <td>G</td>
+                            <td><p><br></p></td>
+                            <td><p><br></p></td>
+                            <td><p><br></p></td>
+                        </tr>
+                    </tbody>
+                </table>
+            `),
+        });
+    });
+
+    test("should populate ragged table rows even without any rowspan/colspan", async () => {
+        await testEditor({
+            contentBefore: unformat(
+                `<table><tbody><tr><td>A</td></tr><tr><td>B</td><td>C</td></tr></tbody></table>`
+            ),
+            contentAfter: unformat(
+                `<table><tbody><tr><td>A</td><td><p><br></p></td></tr><tr><td>B</td><td>C</td></tr></tbody></table>`
+            ),
+        });
+    });
+});
+
+describe("empty inline fields", () => {
+    test("should fill empty inline fields on editor setup and clean them on save", async () => {
+        await testEditor({
+            contentBefore:
+                '<p>ab<span class="oe_unremovable" data-oe-field="name"></span>cd<span class="oe_unremovable" data-oe-field="description">ef</span></p>',
+            contentBeforeEdit:
+                '<p>ab<span class="oe_unremovable" data-oe-field="name" data-oe-zws-empty-inline="">\u200B</span>cd<span class="oe_unremovable" data-oe-field="description">ef</span></p>',
+            contentAfter:
+                '<p>ab<span class="oe_unremovable" data-oe-field="name"></span>cd<span class="oe_unremovable" data-oe-field="description">ef</span></p>',
+        });
+    });
+});

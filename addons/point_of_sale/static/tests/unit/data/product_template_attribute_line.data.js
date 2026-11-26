@@ -4,7 +4,7 @@ export class ProductTemplateAttributeLine extends models.ServerModel {
     _name = "product.template.attribute.line";
 
     _load_pos_data_fields() {
-        return ["display_name", "attribute_id", "product_template_value_ids"];
+        return ["display_name", "attribute_id", "product_template_value_ids", "active"];
     }
 
     _records = [
@@ -27,6 +27,16 @@ export class ProductTemplateAttributeLine extends models.ServerModel {
             id: 6,
             attribute_id: 12,
             product_template_value_ids: [10],
+        },
+        {
+            id: 7,
+            attribute_id: 13,
+            product_template_value_ids: [11],
+        },
+        {
+            id: 8,
+            attribute_id: 8,
+            product_template_value_ids: [12],
         },
     ];
 }
